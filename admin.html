@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VB-G RAM G Admin Panel</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f2;color:#222}
+header{background:#087443;color:white;padding:20px;text-align:center}
+header h1{margin:0}
+header p{margin:6px 0 0}
+.container{max-width:1100px;margin:20px auto;padding:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 2px 9px #0001}
+.card h3{margin-top:0;color:#087443}
+button{border:0;background:#087443;color:white;padding:12px 16px;border-radius:7px;cursor:pointer}
+button:hover{background:#065c36}
+.menu{margin-bottom:20px;display:flex;gap:8px;flex-wrap:wrap}
+.page{display:none}
+.page.active{display:block}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #ccc;border-radius:7px}
+.notice{background:#fff4d8;padding:12px;border-radius:8px;margin:15px 0}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VB-G RAM G</h1>
+<p>Admin Management Panel by Chaudhary</p>
+</header>
+
+<div class="container">
+
+<div class="notice">
+<strong>Admin Panel:</strong> यह शुरुआती इंटरफेस है। अभी Firebase से सुरक्षित Admin कनेक्शन नहीं हुआ है।
+</div>
+
+<div class="grid">
+<div class="card"><h3>Main Admin</h3><p>मुख्य व्यवस्थापक</p></div>
+<div class="card"><h3>Sub Admin</h3><p>सहायक व्यवस्थापक</p></div>
+<div class="card"><h3>Users</h3><p>यूजर प्रबंधन</p></div>
+<div class="card"><h3>Staff</h3><p>स्टाफ प्रबंधन</p></div>
+</div>
+
+<h2>Admin Menu</h2>
+<div class="menu">
+<button onclick="show('register')">New User Registration</button>
+<button onclick="show('users')">All Users</button>
+<button onclick="show('block')">Block Users</button>
+<button onclick="show('notice')">Notice</button>
+<button onclick="show('data')">Data Management</button>
+<button onclick="show('staff')">Staff Management</button>
+</div>
+
+<section id="register" class="page active">
+<div class="card">
+<h2>New User Registration</h2>
+<label>पूरा नाम</label>
+<input placeholder="नाम लिखें">
+<label>मोबाइल नंबर</label>
+<input placeholder="10 अंकों का मोबाइल नंबर">
+<label>Password</label>
+<input type="password" placeholder="Password">
+<button type="button" onclick="alert('Registration के लिए Firebase Auth कनेक्शन अभी बाकी है।')">Register User</button>
+</div>
+</section>
+
+<section id="users" class="page">
+<div class="card">
+<h2>All Users</h2>
+<p>Firebase कनेक्शन के बाद रजिस्टर्ड यूजर यहाँ दिखाई देंगे।</p>
+</div>
+</section>
+
+<section id="block" class="page">
+<div class="card">
+<h2>Block / Unblock Users</h2>
+<input placeholder="यूजर मोबाइल नंबर">
+<button type="button" onclick="alert('User blocking का सुरक्षित कनेक्शन अभी बाकी है।')">Block User</button>
+</div>
+</section>
+
+<section id="notice" class="page">
+<div class="card">
+<h2>Publish Notice</h2>
+<input placeholder="Notice का शीर्षक">
+<textarea rows="5" placeholder="सूचना लिखें"></textarea>
+<button type="button" onclick="alert('Notice प्रकाशित करने का Firebase कनेक्शन अभी बाकी है।')">Publish Notice</button>
+</div>
+</section>
+
+<section id="data" class="page">
+<div class="card">
+<h2>Data Management</h2>
+<p>Job Card</p>
+<p>Demand</p>
+<p>Payment</p>
+<p>इनका डेटा कनेक्शन अगले चरण में होगा।</p>
+</div>
+</section>
+
+<section id="staff" class="page">
+<div class="card">
+<h2>Staff Management</h2>
+<input placeholder="Staff का नाम">
+<input placeholder="मोबाइल नंबर">
+<select>
+<option>Sub Admin</option>
+<option>Data Entry Staff</option>
+</select>
+<button type="button" onclick="alert('Staff बनाने का सुरक्षित कनेक्शन अभी बाकी है।')">Add Staff</button>
+</div>
+</section>
+
+</div>
+
+<script>
+function show(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+</script>
+
+</body>
+</html>
