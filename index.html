@@ -1,275 +1,394 @@
 
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#087443">
-  <meta name="description" content="VB-G RAM G by Chaudhary - ग्रामीण रोजगार एवं विकास सूचना पोर्टल">
   <title>VB-G RAM G by Chaudhary</title>
-
   <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDT3FqKJCXqRl0ytKFY62e6UZmGFHwhSMI",
+      authDomain: "vb-g-ram-g-by-chaudhary.firebaseapp.com",
+      projectId: "vb-g-ram-g-by-chaudhary",
+      storageBucket: "vb-g-ram-g-by-chaudhary.firebasestorage.app",
+      messagingSenderId: "346907807274",
+      appId: "1:346907807274:web:257fd0dd88693201853d53",
+      measurementId: "G-3GYQ5GNG9B"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+  </script>
+
+  <style>
+    .login-screen {
+      max-width: 430px;
+      margin: 35px auto;
+      padding: 25px;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(0,0,0,.12);
+    }
+
+    .login-screen h2 {
+      text-align: center;
+      color: #087443;
+    }
+
+    .login-screen input {
+      width: 100%;
+      padding: 13px;
+      margin: 9px 0 15px;
+      border: 1px solid #ccc;
+      border-radius: 7px;
+      font-size: 16px;
+    }
+
+    .login-screen button {
+      width: 100%;
+      padding: 13px;
+      margin-top: 10px;
+      border: 0;
+      border-radius: 7px;
+      background: #087443;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .login-screen .switch-btn {
+      background: #e8f3ed;
+      color: #087443;
+    }
+
+    #authMessage {
+      text-align: center;
+      margin-top: 15px;
+      color: #b00020;
+    }
+
+    #app-shell {
+      display: none;
+    }
+  </style>
 </head>
 
 <body>
 
-  <header class="site-header">
-    <div class="brand-mark">VB</div>
-    <h1>VB-G RAM G</h1>
-    <h2>by Chaudhary</h2>
-    <p>ग्रामीण रोजगार एवं विकास सूचना पोर्टल</p>
-  </header>
+  <!-- LOGIN PAGE -->
+  <section id="loginScreen" class="login-screen">
 
-  <nav class="main-nav">
-    <button type="button" class="nav-btn active" data-page="home">Home</button>
-    <button type="button" class="nav-btn" data-page="jobcard">Job Card</button>
-    <button type="button" class="nav-btn" data-page="demand">Demand</button>
-    <button type="button" class="nav-btn" data-page="payment">Payment</button>
-  </nav>
+    <h2>VB-G RAM G</h2>
+    <p style="text-align:center">by Chaudhary</p>
+    <p style="text-align:center">अपने मोबाइल नंबर और पासवर्ड से लॉगिन करें</p>
 
-  <main class="container">
+    <form id="loginForm">
 
-    <!-- HOME PAGE -->
-    <section id="home" class="page active">
-      <div class="welcome">
-        <p class="eyebrow">आपका स्वागत है</p>
-        <h2>VB-G RAM G सहायता पोर्टल</h2>
-        <p>अपनी सुविधा चुनें।</p>
-      </div>
+      <label>मोबाइल नंबर</label>
+      <input
+        type="tel"
+        id="loginMobile"
+        placeholder="10 अंकों का मोबाइल नंबर"
+        maxlength="10"
+        inputmode="numeric"
+        required
+      >
 
-      <div class="tile-grid">
+      <label>पासवर्ड</label>
+      <input
+        type="password"
+        id="loginPassword"
+        placeholder="अपना पासवर्ड लिखें"
+        required
+      >
 
-        <button type="button" class="tile" data-open-page="jobcard">
-          <span class="tile-icon">🪪</span>
-          <strong>Job Card Selection</strong>
-          <small>जिला, ब्लॉक और ग्राम पंचायत चुनें</small>
-        </button>
+      <button type="submit">Login करें</button>
 
-        <button type="button" class="tile" data-open-page="demand">
-          <span class="tile-icon">📝</span>
-          <strong>Demand for Work</strong>
-          <small>काम की मांग की सूची बनाएं</small>
-        </button>
+    </form>
 
-        <button type="button" class="tile" data-open-page="payment">
-          <span class="tile-icon">💰</span>
-          <strong>Payment Status</strong>
-          <small>भुगतान जानकारी प्राप्त करें</small>
-        </button>
+    <button type="button" class="switch-btn" id="showRegister">
+      नया Account बनाएँ
+    </button>
 
-        <a class="tile tile-link"
-           href="https://vbgramg.dord.gov.in/"
-           target="_blank" rel="noopener">
-          <span class="tile-icon">🏛️</span>
-          <strong>Official Website</strong>
-          <small>सरकारी पोर्टल खोलें</small>
-        </a>
+    <!-- REGISTRATION FORM -->
+    <form id="registerForm" style="display:none">
 
-      </div>
+      <h3>नया Account बनाएँ</h3>
 
-      <div class="notice">
-        <strong>महत्वपूर्ण सूचना:</strong>
-        यह स्वतंत्र सूचना पोर्टल है, भारत सरकार का आधिकारिक ऐप नहीं है।
-      </div>
-    </section>
+      <label>पूरा नाम</label>
+      <input
+        type="text"
+        id="registerName"
+        placeholder="अपना नाम लिखें"
+        required
+      >
 
+      <label>मोबाइल नंबर</label>
+      <input
+        type="tel"
+        id="registerMobile"
+        placeholder="10 अंकों का मोबाइल नंबर"
+        maxlength="10"
+        inputmode="numeric"
+        required
+      >
 
-    <!-- JOB CARD PAGE -->
-    <section id="jobcard" class="page">
+      <label>पासवर्ड</label>
+      <input
+        type="password"
+        id="registerPassword"
+        placeholder="कम से कम 6 अक्षर"
+        minlength="6"
+        required
+      >
 
-      <div class="section-heading">
-        <p class="eyebrow">रिकॉर्ड खोज</p>
-        <h2>Job Card Selection</h2>
-        <p>अपना राज्य, जिला, ब्लॉक और ग्राम पंचायत चुनें।</p>
-      </div>
+      <button type="submit">Account बनाएँ</button>
 
-      <div class="form-grid">
-
-        <div class="field">
-          <label for="state">State / राज्य</label>
-          <select id="state">
-            <option value="">राज्य चुनें</option>
-            <option value="UP">Uttar Pradesh</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="district">District / जिला</label>
-          <select id="district" disabled>
-            <option value="">पहले राज्य चुनें</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="block">Block / ब्लॉक</label>
-          <select id="block" disabled>
-            <option value="">पहले जिला चुनें</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="panchayat">Gram Panchayat</label>
-          <select id="panchayat" disabled>
-            <option value="">पहले ब्लॉक चुनें</option>
-          </select>
-        </div>
-
-      </div>
-
-      <div class="field">
-        <label for="jobSearch">नाम या Job Card Number से खोजें</label>
-        <input
-          type="search"
-          id="jobSearch"
-          placeholder="नाम / Job Card Number लिखें">
-      </div>
-
-      <button type="button" class="primary-btn" id="jobSearchBtn">
-        Search
+      <button type="button" class="switch-btn" id="showLogin">
+        वापस Login पर जाएँ
       </button>
 
-      <div id="jobResults" class="result-box" aria-live="polite"></div>
+    </form>
 
-      <div class="notice">
-        सरकारी Job Card रिकॉर्ड के लिए अधिकृत सरकारी डेटा कनेक्शन आवश्यक है।
-      </div>
+    <p id="authMessage" aria-live="polite"></p>
 
-      <p>
-        <a href="https://vbgramg.dord.gov.in/"
-           target="_blank" rel="noopener">
-          सरकारी पोर्टल खोलें
-        </a>
-      </p>
-
-    </section>
+  </section>
 
 
-    <!-- DEMAND PAGE -->
-    <section id="demand" class="page">
+  <!-- MAIN WEBSITE -->
+  <div id="app-shell">
 
-      <div class="section-heading">
-        <p class="eyebrow">Demand Management</p>
-        <h2>Demand for Work</h2>
-        <p>काम की मांग के रिकॉर्ड तैयार करें।</p>
-      </div>
+    <header class="site-header">
+      <div class="brand-mark">VB</div>
+      <h1>VB-G RAM G</h1>
+      <h2>by Chaudhary</h2>
+      <p>ग्रामीण रोजगार एवं विकास सूचना पोर्टल</p>
+      <button type="button" id="logoutBtn">Logout</button>
+    </header>
 
-      <div class="form-grid">
+    <nav class="main-nav" aria-label="मुख्य मेन्यू">
+      <button type="button" class="nav-btn active" data-page="home">होम</button>
+      <button type="button" class="nav-btn" data-page="jobcard">Job Card</button>
+      <button type="button" class="nav-btn" data-page="demand">Demand</button>
+      <button type="button" class="nav-btn" data-page="payment">Payment</button>
+    </nav>
 
-        <div class="field">
-          <label for="demandCard">Job Card Number</label>
-          <input id="demandCard" placeholder="Job Card Number">
+    <main class="container">
+
+      <section id="home" class="page active">
+        <div class="welcome">
+          <p class="eyebrow">स्वागत है</p>
+          <h2>VB-G RAM G सहायता पोर्टल</h2>
+          <p>नीचे दिए गए विकल्पों में से अपनी सुविधा चुनें।</p>
+        </div>
+
+        <div class="tile-grid">
+          <button type="button" class="tile" data-open-page="jobcard">
+            <span class="tile-icon">🪪</span>
+            <strong>Job Card Selection</strong>
+            <small>जिला, ब्लॉक और ग्राम पंचायत चुनें</small>
+          </button>
+
+          <button type="button" class="tile" data-open-page="demand">
+            <span class="tile-icon">📝</span>
+            <strong>Demand for Work</strong>
+            <small>काम की मांग की स्थानीय सूची बनाएं</small>
+          </button>
+
+          <button type="button" class="tile" data-open-page="payment">
+            <span class="tile-icon">💰</span>
+            <strong>Payment Status</strong>
+            <small>भुगतान जानकारी के लिए मार्गदर्शन</small>
+          </button>
+
+          <a class="tile tile-link"
+             href="https://vbgramg.dord.gov.in/"
+             target="_blank" rel="noopener">
+            <span class="tile-icon">🏛️</span>
+            <strong>Official Website</strong>
+            <small>सरकारी वेबसाइट खोलें</small>
+          </a>
+        </div>
+
+        <div class="notice">
+          <strong>महत्वपूर्ण सूचना:</strong>
+          यह स्वतंत्र सहायता वेबसाइट है। यह भारत सरकार का आधिकारिक ऐप नहीं है।
+        </div>
+      </section>
+
+
+      <section id="jobcard" class="page">
+        <div class="section-heading">
+          <p class="eyebrow">रिकॉर्ड खोज</p>
+          <h2>Job Card Selection</h2>
+          <p>अपना राज्य, जिला, ब्लॉक और ग्राम पंचायत चुनें।</p>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="state">राज्य</label>
+            <select id="state">
+              <option value="">राज्य चुनें</option>
+              <option value="UP">उत्तर प्रदेश</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="district">जिला</label>
+            <select id="district" disabled>
+              <option value="">पहले राज्य चुनें</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="block">ब्लॉक</label>
+            <select id="block" disabled>
+              <option value="">पहले जिला चुनें</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="panchayat">ग्राम पंचायत</label>
+            <select id="panchayat" disabled>
+              <option value="">पहले ब्लॉक चुनें</option>
+            </select>
+          </div>
         </div>
 
         <div class="field">
-          <label for="applicant">Applicant Name</label>
-          <input id="applicant" placeholder="आवेदक का नाम">
+          <label for="jobSearch">नाम या Job Card Number</label>
+          <input id="jobSearch" type="search"
+                 placeholder="नाम / Job Card Number लिखें">
         </div>
 
-        <div class="field">
-          <label for="village">Village / Panchayat</label>
-          <input id="village" placeholder="गांव का नाम">
-        </div>
-
-        <div class="field">
-          <label for="days">Number of Days</label>
-          <input
-            type="number"
-            id="days"
-            min="1"
-            max="365"
-            placeholder="काम के दिन">
-        </div>
-
-      </div>
-
-      <button type="button" class="primary-btn" id="addDemandBtn">
-        Add to Demand List
-      </button>
-
-      <div class="table-heading">
-        <h3>Demand List</h3>
-        <span id="demandCount" class="count-pill">0 रिकॉर्ड</span>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>क्रम</th>
-              <th>नाम</th>
-              <th>Job Card</th>
-              <th>गांव</th>
-              <th>दिन</th>
-              <th>हटाएं</th>
-            </tr>
-          </thead>
-
-          <tbody id="demandList">
-            <tr>
-              <td colspan="6" class="empty-cell">
-                अभी कोई रिकॉर्ड नहीं है।
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="button-row">
-        <button type="button" class="secondary-btn" id="printDemandBtn">
-          Print / Save PDF (A4)
+        <button type="button" class="primary-btn" id="jobSearchBtn">
+          Search
         </button>
 
-        <button type="button" class="danger-btn" id="clearDemandBtn">
-          सभी रिकॉर्ड हटाएं
+        <div id="jobResults" class="result-box" aria-live="polite"></div>
+
+        <p class="helper-text">
+          सरकारी Job Card रिकॉर्ड दिखाने के लिए अधिकृत सरकारी डेटा/API कनेक्शन जरूरी है।
+        </p>
+      </section>
+
+
+      <section id="demand" class="page">
+        <div class="section-heading">
+          <p class="eyebrow">स्थानीय ड्राफ्ट</p>
+          <h2>Demand for Work</h2>
+          <p>यह सूची इसी ब्राउज़र में सेव होगी; सरकारी पोर्टल पर जमा नहीं होगी।</p>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="demandCard">Job Card Number</label>
+            <input id="demandCard" placeholder="Job Card Number">
+          </div>
+
+          <div class="field">
+            <label for="applicant">आवेदक का नाम</label>
+            <input id="applicant" placeholder="अपना नाम लिखें">
+          </div>
+
+          <div class="field">
+            <label for="village">गांव / ग्राम पंचायत</label>
+            <input id="village" placeholder="गांव का नाम">
+          </div>
+
+          <div class="field">
+            <label for="days">काम के दिनों की संख्या</label>
+            <input id="days" type="number" min="1" max="365"
+                   step="1" placeholder="जैसे 15">
+          </div>
+        </div>
+
+        <button type="button" class="primary-btn" id="addDemandBtn">
+          Add to Demand List
         </button>
-      </div>
 
-      <p class="helper-text">
-        यह सूची आपके ब्राउज़र में सेव होती है। सरकारी पोर्टल पर जमा नहीं होती।
-      </p>
+        <div class="table-heading">
+          <h3>Demand List</h3>
+          <span id="demandCount" class="count-pill">0 रिकॉर्ड</span>
+        </div>
 
-    </section>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>क्रम</th>
+                <th>नाम</th>
+                <th>Job Card</th>
+                <th>गांव</th>
+                <th>दिन</th>
+                <th>हटाएं</th>
+              </tr>
+            </thead>
+            <tbody id="demandList">
+              <tr>
+                <td colspan="6" class="empty-cell">अभी कोई रिकॉर्ड नहीं है।</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="button-row">
+          <button type="button" class="secondary-btn" id="printDemandBtn">
+            Print / Save PDF (A4)
+          </button>
+
+          <button type="button" class="danger-btn" id="clearDemandBtn">
+            सभी रिकॉर्ड हटाएं
+          </button>
+        </div>
+      </section>
 
 
-    <!-- PAYMENT PAGE -->
-    <section id="payment" class="page">
+      <section id="payment" class="page">
+        <div class="section-heading">
+          <p class="eyebrow">भुगतान जानकारी</p>
+          <h2>Payment Status</h2>
+          <p>सरकारी भुगतान स्थिति देखने के लिए आधिकारिक पोर्टल का उपयोग करें।</p>
+        </div>
 
-      <div class="section-heading">
-        <p class="eyebrow">Payment Information</p>
-        <h2>Payment Status</h2>
-        <p>भुगतान की जानकारी के लिए Job Card Number देखें।</p>
-      </div>
+        <div class="field">
+          <label for="paymentCard">Job Card Number (वैकल्पिक)</label>
+          <input id="paymentCard" placeholder="Job Card Number">
+        </div>
 
-      <div class="field">
-        <label for="paymentCard">Job Card Number</label>
-        <input
-          id="paymentCard"
-          placeholder="Job Card Number लिखें">
-      </div>
+        <div class="notice">
+          इस वेबसाइट में अभी सरकारी भुगतान डेटाबेस का लाइव कनेक्शन नहीं है।
+          यहां भुगतान की स्थिति का दावा नहीं किया जाता।
+        </div>
 
-      <div class="notice">
-        सरकारी भुगतान रिकॉर्ड देखने के लिए अधिकृत डेटा कनेक्शन आवश्यक है।
-      </div>
-
-      <p>
         <a class="primary-link"
            href="https://vbgramg.dord.gov.in/"
            target="_blank" rel="noopener">
-          Official Government Portal
+          Official Government Portal खोलें
         </a>
-      </p>
+      </section>
 
-    </section>
+    </main>
 
-  </main>
+    <footer>
+      <strong>VB-G RAM G by Chaudhary</strong>
+      <p>Independent Information Portal</p>
+      <p>यह भारत सरकार का आधिकारिक ऐप नहीं है।</p>
+    </footer>
 
+  </div>
 
-  <footer>
-    <strong>VB-G RAM G by Chaudhary</strong>
-    <p>Independent Information Portal</p>
-    <p>यह भारत सरकार का आधिकारिक ऐप नहीं है।</p>
-  </footer>
+  <!-- Website JavaScript -->
+  <script src="app.js" defer></script>
+  <script src="auth.js" defer></script>
 
 </body>
 </html>
+
