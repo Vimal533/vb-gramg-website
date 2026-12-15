@@ -3,125 +3,209 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VB-G RAM G Admin Panel</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f5f2;color:#222}
-header{background:#087443;color:white;padding:20px;text-align:center}
-header h1{margin:0}
-header p{margin:6px 0 0}
-.container{max-width:1100px;margin:20px auto;padding:15px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
-.card{background:white;padding:20px;border-radius:12px;box-shadow:0 2px 9px #0001}
-.card h3{margin-top:0;color:#087443}
-button{border:0;background:#087443;color:white;padding:12px 16px;border-radius:7px;cursor:pointer}
-button:hover{background:#065c36}
-.menu{margin-bottom:20px;display:flex;gap:8px;flex-wrap:wrap}
-.page{display:none}
-.page.active{display:block}
-input,select,textarea{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #ccc;border-radius:7px}
-.notice{background:#fff4d8;padding:12px;border-radius:8px;margin:15px 0}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172033}
+header{background:#123d2b;color:white;padding:18px;text-align:center}
+main{max-width:950px;margin:20px auto;padding:15px}
+.card{background:white;padding:18px;margin:12px 0;border-radius:12px;box-shadow:0 2px 8px #0001}
+input,select,textarea,button{width:100%;padding:12px;margin:7px 0;border:1px solid #ccd5df;border-radius:7px;font-size:15px}
+button{background:#176b45;color:white;border:0;cursor:pointer;font-weight:bold}
+button.secondary{background:#475569}
+.hidden{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.notice{background:#fff7d6;padding:12px;border-radius:8px;font-size:14px}
 </style>
 </head>
 <body>
-
 <header>
-<h1>VB-G RAM G</h1>
-<p>Admin Management Panel by Chaudhary</p>
+<h2>VB-G RAM G</h2>
+<p>Admin Management Panel</p>
 </header>
 
-<div class="container">
+<main>
+<section id="loginBox" class="card">
+<h3>Admin Login</h3>
+<p>अपने पंजीकृत मोबाइल नंबर और पासवर्ड से लॉगिन करें।</p>
+<input id="mobile" placeholder="मोबाइल नंबर" inputmode="numeric">
+<input id="password" type="password" placeholder="पासवर्ड">
+<button id="loginBtn">Login</button>
+<p id="loginMsg"></p>
+</section>
+
+<section id="panel" class="hidden">
+<div class="card">
+<h3 id="welcome">Admin Panel</h3>
+<p id="roleText"></p>
+<button class="secondary" id="logoutBtn">Logout</button>
+</div>
 
 <div class="notice">
-<strong>Admin Panel:</strong> यह शुरुआती इंटरफेस है। अभी Firebase से सुरक्षित Admin कनेक्शन नहीं हुआ है।
+यह प्रारंभिक Admin Panel है। वास्तविक Admin अधिकार Firestore Security Rules और सुरक्षित सर्वर सत्यापन से लागू होने चाहिए।
 </div>
 
+<div class="card">
+<h3>Admin सुविधाएँ</h3>
 <div class="grid">
-<div class="card"><h3>Main Admin</h3><p>मुख्य व्यवस्थापक</p></div>
-<div class="card"><h3>Sub Admin</h3><p>सहायक व्यवस्थापक</p></div>
-<div class="card"><h3>Users</h3><p>यूजर प्रबंधन</p></div>
-<div class="card"><h3>Staff</h3><p>स्टाफ प्रबंधन</p></div>
+<button data-page="register">New User Registration</button>
+<button data-page="users">All Users</button>
+<button data-page="block">Block Users</button>
+<button data-page="notices">Notice</button>
+<button data-page="data">Data Management</button>
+<button data-page="staff">Staff Management</button>
+</div>
 </div>
 
-<h2>Admin Menu</h2>
-<div class="menu">
-<button onclick="show('register')">New User Registration</button>
-<button onclick="show('users')">All Users</button>
-<button onclick="show('block')">Block Users</button>
-<button onclick="show('notice')">Notice</button>
-<button onclick="show('data')">Data Management</button>
-<button onclick="show('staff')">Staff Management</button>
-</div>
-
-<section id="register" class="page active">
-<div class="card">
-<h2>New User Registration</h2>
-<label>पूरा नाम</label>
-<input placeholder="नाम लिखें">
-<label>मोबाइल नंबर</label>
-<input placeholder="10 अंकों का मोबाइल नंबर">
-<label>Password</label>
-<input type="password" placeholder="Password">
-<button type="button" onclick="alert('Registration के लिए Firebase Auth कनेक्शन अभी बाकी है।')">Register User</button>
-</div>
-</section>
-
-<section id="users" class="page">
-<div class="card">
-<h2>All Users</h2>
-<p>Firebase कनेक्शन के बाद रजिस्टर्ड यूजर यहाँ दिखाई देंगे।</p>
-</div>
-</section>
-
-<section id="block" class="page">
-<div class="card">
-<h2>Block / Unblock Users</h2>
-<input placeholder="यूजर मोबाइल नंबर">
-<button type="button" onclick="alert('User blocking का सुरक्षित कनेक्शन अभी बाकी है।')">Block User</button>
-</div>
-</section>
-
-<section id="notice" class="page">
-<div class="card">
-<h2>Publish Notice</h2>
-<input placeholder="Notice का शीर्षक">
-<textarea rows="5" placeholder="सूचना लिखें"></textarea>
-<button type="button" onclick="alert('Notice प्रकाशित करने का Firebase कनेक्शन अभी बाकी है।')">Publish Notice</button>
-</div>
-</section>
-
-<section id="data" class="page">
-<div class="card">
-<h2>Data Management</h2>
-<p>Job Card</p>
-<p>Demand</p>
-<p>Payment</p>
-<p>इनका डेटा कनेक्शन अगले चरण में होगा।</p>
-</div>
-</section>
-
-<section id="staff" class="page">
-<div class="card">
-<h2>Staff Management</h2>
-<input placeholder="Staff का नाम">
-<input placeholder="मोबाइल नंबर">
-<select>
-<option>Sub Admin</option>
-<option>Data Entry Staff</option>
+<div id="register" class="card page hidden">
+<h3>New User Registration</h3>
+<input id="newName" placeholder="पूरा नाम">
+<input id="newMobile" placeholder="मोबाइल नंबर" inputmode="numeric">
+<input id="newPassword" type="password" placeholder="पासवर्ड">
+<select id="newRole">
+<option value="user">User</option>
+<option value="subadmin">Sub Admin (केवल Main Admin)</option>
 </select>
-<button type="button" onclick="alert('Staff बनाने का सुरक्षित कनेक्शन अभी बाकी है।')">Add Staff</button>
+<button id="registerBtn">Register User</button>
+<p id="registerMsg"></p>
+</div>
+
+<div id="users" class="card page hidden">
+<h3>All Users</h3>
+<p id="usersMsg">यूज़र सूची देखने के लिए सुरक्षित Firebase कनेक्शन आवश्यक है।</p>
+</div>
+
+<div id="block" class="card page hidden">
+<h3>Block / Unblock Users</h3>
+<input id="blockMobile" placeholder="यूज़र मोबाइल नंबर">
+<select id="blockStatus">
+<option value="blocked">Block</option>
+<option value="active">Unblock</option>
+</select>
+<button id="blockBtn">Update Status</button>
+<p id="blockMsg"></p>
+</div>
+
+<div id="notices" class="card page hidden">
+<h3>Notice Management</h3>
+<input id="noticeTitle" placeholder="Notice का शीर्षक">
+<textarea id="noticeBody" placeholder="Notice लिखें"></textarea>
+<button id="noticeBtn">Publish Notice</button>
+<p id="noticeMsg"></p>
+</div>
+
+<div id="data" class="card page hidden">
+<h3>Data Management</h3>
+<p>Job Card, Demand और Payment का प्रबंधन मौजूदा सिस्टम से जोड़ा जाएगा।</p>
+</div>
+
+<div id="staff" class="card page hidden">
+<h3>Staff Management</h3>
+<input id="staffName" placeholder="Staff का नाम">
+<input id="staffMobile" placeholder="Staff मोबाइल नंबर">
+<select id="staffRole">
+<option value="staff">Staff</option>
+<option value="subadmin">Sub Admin</option>
+</select>
+<button id="staffBtn">Save Staff</button>
+<p id="staffMsg"></p>
 </div>
 </section>
+</main>
 
-</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-<script>
-function show(id){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
+const firebaseConfig = {
+  apiKey: "AIzaSyDT3FqKJCXqRl0ytKFY62e6UZmGFHwhSMI",
+  authDomain: "vb-g-ram-g-by-chaudhary.firebaseapp.com",
+  projectId: "vb-g-ram-g-by-chaudhary",
+  storageBucket: "vb-g-ram-g-by-chaudhary.firebasestorage.app",
+  messagingSenderId: "346907807274",
+  appId: "1:346907807274:web:257fd0dd88693201853d53",
+  measurementId: "G-3GYQ5GNG9B"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+const loginBox = $("loginBox");
+const panel = $("panel");
+
+function mobileEmail(number){
+  return "91" + number.replace(/\D/g,"") + "@login.vbgrambychaudhary.in";
 }
-</script>
 
+function showMessage(id,message){
+  $(id).textContent = message;
+}
+
+document.querySelectorAll("[data-page]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+    $(button.dataset.page).classList.remove("hidden");
+  });
+});
+
+async function checkAdmin(user){
+  const snap = await getDoc(doc(db,"users",user.uid));
+  if(!snap.exists()) return null;
+  const data = snap.data();
+  if(data.status !== "active") return null;
+  if(!["mainadmin","subadmin"].includes(data.role)) return null;
+  return data;
+}
+
+$("loginBtn").addEventListener("click",async()=>{
+  const number=$("mobile").value.trim();
+  const pass=$("password").value;
+  if(!number || !pass){
+    showMessage("loginMsg","मोबाइल नंबर और पासवर्ड भरें।");
+    return;
+  }
+  try{
+    const credential=await signInWithEmailAndPassword(auth,mobileEmail(number),pass);
+    const admin=await checkAdmin(credential.user);
+    if(!admin){
+      await signOut(auth);
+      showMessage("loginMsg","आपको Admin Panel की अनुमति नहीं है।");
+      return;
+    }
+    loginBox.classList.add("hidden");
+    panel.classList.remove("hidden");
+    $("welcome").textContent="स्वागत है, "+(admin.name || "Admin");
+    $("roleText").textContent="Role: "+admin.role;
+    document.querySelector('[data-page="register"]').disabled =
+      admin.role !== "mainadmin" && admin.role !== "subadmin";
+    $("newRole").disabled = admin.role !== "mainadmin";
+  }catch(error){
+    showMessage("loginMsg","Login नहीं हुआ: "+error.message);
+  }
+});
+
+$("logoutBtn").addEventListener("click",async()=>{
+  await signOut(auth);
+  panel.classList.add("hidden");
+  loginBox.classList.remove("hidden");
+});
+
+$("registerBtn").addEventListener("click",()=>{
+  showMessage("registerMsg","Registration अभी चालू नहीं है। सुरक्षित सर्वर कनेक्शन और नियम सेट करने के बाद इसे जोड़ा जाएगा।");
+});
+$("blockBtn").addEventListener("click",()=>{
+  showMessage("blockMsg","Block/Unblock सुविधा सुरक्षित सर्वर कनेक्शन के बाद चालू होगी।");
+});
+$("noticeBtn").addEventListener("click",()=>{
+  showMessage("noticeMsg","Notice सुविधा सुरक्षित सर्वर कनेक्शन के बाद चालू होगी।");
+});
+$("staffBtn").addEventListener("click",()=>{
+  showMessage("staffMsg","Staff सुविधा सुरक्षित सर्वर कनेक्शन के बाद चालू होगी।");
+});
+</script>
 </body>
 </html>
