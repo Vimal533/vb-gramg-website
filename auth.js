@@ -1,10 +1,20 @@
 
+
 "use strict";
 
-// Firebase Authentication
+/* =====================================
+   VB-G RAM G BY CHAUDHARY
+   FIREBASE LOGIN SYSTEM
+===================================== */
+
+// Firebase जाँच
+if (!firebase.apps.length) {
+  console.error("Firebase initialize नहीं हुआ है।");
+}
+
 const auth = firebase.auth();
 
-// मोबाइल नंबर को Firebase Login ID में बदलना
+// मोबाइल नंबर को Firebase Email ID में बदलना
 function mobileToEmail(mobile) {
   const number = mobile.replace(/\D/g, "");
 
@@ -15,6 +25,7 @@ function mobileToEmail(mobile) {
   return "91" + number + "@login.vbgrambychaudhary.in";
 }
 
+// HTML Elements
 const loginScreen = document.getElementById("loginScreen");
 const appShell = document.getElementById("app-shell");
 
@@ -27,13 +38,56 @@ const showRegister = document.getElementById("showRegister");
 const showLogin = document.getElementById("showLogin");
 const logoutBtn = document.getElementById("logoutBtn");
 
-// संदेश दिखाना
+// Error messages
+function getErrorMessage(error) {
+  console.error("Firebase Error:", error.code, error.message);
+
+  const messages = {
+    "auth/email-already-in-use":
+      "इस मोबाइल नंबर से Account पहले से बना हुआ है।",
+
+    "auth/invalid-email":
+      "मोबाइल नंबर से Login ID नहीं बन पाई।",
+
+    "auth/weak-password":
+      "पासवर्ड कमजोर है। कम से कम 6 अक्षर रखें।",
+
+    "auth/operation-not-allowed":
+      "Firebase में Email/Password Login चालू नहीं है।",
+
+    "auth/invalid-api-key":
+      "Firebase API Key गलत है।",
+
+    "auth/api-key-not-valid":
+      "Firebase API Key सही नहीं है।",
+
+    "auth/network-request-failed":
+      "इंटरनेट कनेक्शन जाँचें।",
+
+    "auth/too-many-requests":
+      "बहुत बार प्रयास हुआ है। कुछ देर बाद कोशिश करें।",
+
+    "auth/invalid-credential":
+      "मोबाइल नंबर या पासवर्ड गलत है।",
+
+    "auth/user-not-found":
+      "इस मोबाइल नंबर का Account नहीं मिला।",
+
+    "auth/wrong-password":
+      "पासवर्ड गलत है।"
+  };
+
+  return messages[error.code] ||
+    "Firebase Error: " + (error.code || error.message || "Unknown Error");
+}
+
+// Message
 function showMessage(message, success = false) {
   authMessage.textContent = message;
   authMessage.style.color = success ? "green" : "#b00020";
 }
 
-// Login और Registration बदलना
+// Register Page
 showRegister.addEventListener("click", function () {
   loginForm.style.display = "none";
   registerForm.style.display = "block";
@@ -41,6 +95,7 @@ showRegister.addEventListener("click", function () {
   showMessage("");
 });
 
+// Login Page
 showLogin.addEventListener("click", function () {
   registerForm.style.display = "none";
   loginForm.style.display = "block";
@@ -48,7 +103,10 @@ showLogin.addEventListener("click", function () {
   showMessage("");
 });
 
-// नया Account बनाना
+// =====================================
+// CREATE NEW ACCOUNT
+// =====================================
+
 registerForm.addEventListener("submit", async function (event) {
   event.preventDefault();
 
@@ -78,27 +136,19 @@ registerForm.addEventListener("submit", async function (event) {
       displayName: name
     });
 
-    showMessage("Account सफलतापूर्वक बन गया!", true);
+    showMessage("आपका Account सफलतापूर्वक बन गया है!", true);
+
+    registerForm.reset();
 
   } catch (error) {
-    console.error(error);
-
-    const messages = {
-      "auth/email-already-in-use": "इस मोबाइल नंबर से Account पहले से बना हुआ है।",
-      "auth/weak-password": "पासवर्ड और मजबूत रखें।",
-      "auth/network-request-failed": "इंटरनेट कनेक्शन जाँचें।",
-      "auth/operation-not-allowed": "Firebase में Email/Password Login चालू करें।"
-    };
-
-    showMessage(
-      error.message && error.message.startsWith("कृपया")
-        ? error.message
-        : messages[error.code] || "Account नहीं बन पाया। कृपया दोबारा प्रयास करें।"
-    );
+    showMessage(getErrorMessage(error));
   }
 });
 
-// Login करना
+// =====================================
+// LOGIN
+// =====================================
+
 loginForm.addEventListener("submit", async function (event) {
   event.preventDefault();
 
@@ -112,42 +162,41 @@ loginForm.addEventListener("submit", async function (event) {
 
     await auth.signInWithEmailAndPassword(email, password);
 
+    showMessage("Login सफल हुआ!", true);
+
   } catch (error) {
-    console.error(error);
-
-    const messages = {
-      "auth/invalid-credential": "मोबाइल नंबर या पासवर्ड गलत है।",
-      "auth/user-not-found": "इस मोबाइल नंबर का Account नहीं मिला।",
-      "auth/wrong-password": "पासवर्ड गलत है।",
-      "auth/too-many-requests": "बहुत बार प्रयास हुआ है। थोड़ी देर बाद कोशिश करें।",
-      "auth/network-request-failed": "इंटरनेट कनेक्शन जाँचें।"
-    };
-
-    showMessage(
-      error.message && error.message.startsWith("कृपया")
-        ? error.message
-        : messages[error.code] || "Login नहीं हो पाया। कृपया दोबारा प्रयास करें।"
-    );
+    showMessage(getErrorMessage(error));
   }
 });
 
-// Login की स्थिति देखना
+// =====================================
+// CHECK LOGIN STATUS
+// =====================================
+
 auth.onAuthStateChanged(function (user) {
   if (user) {
     loginScreen.style.display = "none";
     appShell.style.display = "block";
+
+    console.log("Logged in:", user.displayName);
+
   } else {
     appShell.style.display = "none";
     loginScreen.style.display = "block";
   }
 });
 
-// Logout
+// =====================================
+// LOGOUT
+// =====================================
+
 logoutBtn.addEventListener("click", async function () {
   try {
     await auth.signOut();
+    showMessage("आप Logout हो गए हैं।");
+
   } catch (error) {
-    alert("Logout नहीं हो पाया। दोबारा प्रयास करें।");
-    console.error(error);
+    alert(getErrorMessage(error));
   }
 });
+
